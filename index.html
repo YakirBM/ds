@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>שיבוץ חדר דיסקציות — מעבר ליומן</title>
+  <!-- No-JS fallback only (drops query/hash): with JS on, location.replace() below keeps both. -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwglb4tbo8NAzLM8h5LCZTBy9PGlsFHmhDj5cpIWlgdtDbPTZnh2nqH4SvZXQcaoZqG/exec">
+  </noscript>
+  <style>
+    :root {
+      --bg1: #0f2d2b;
+      --bg2: #12302e;
+      --card: #fff8eb;
+      --ink: #16322f;
+      --muted: #4f6662;
+      --accent: #c04b2e;
+      --accent-ink: #ffffff;
+      --gold: #c8a24a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: "Heebo", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(120% 90% at 85% 10%, #1d4b47 0%, var(--bg1) 52%, #0a2220 100%);
+      -webkit-text-size-adjust: 100%;
+    }
+    .card {
+      width: min(100%, 30rem);
+      padding: clamp(24px, 6vw, 40px) clamp(20px, 6vw, 40px);
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid rgba(200, 162, 74, .55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 5.5vw, 2rem);
+      line-height: 1.25;
+    }
+    .lead { margin: 0 0 18px; font-size: 1rem; line-height: 1.6; }
+    .cta { margin: 0 0 18px; }
+    a.cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(192, 75, 46, .35);
+    }
+    a.cta-link:hover { background: #a53f25; }
+    a.cta-link:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .hint { margin: 0; font-size: .86rem; line-height: 1.6; color: var(--muted); }
+    .hint code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .9em;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --card: #102927; --ink: #f6eedf; --muted: #b5c7c2; --bg1: #081b1a; --bg2: #0c2423; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: ds-in .28s ease-out both; }
+      @keyframes ds-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">חדר הדיסקציות · שנה ב׳</p>
+    <h1>מעבירים אותך ליומן…</h1>
+    <p class="lead">אם המעבר לא מתחיל אוטומטית, לחצו על הקישור:</p>
+    <p class="cta">
+      <a class="cta-link" id="manual-link" href="https://script.google.com/macros/s/AKfycbwglb4tbo8NAzLM8h5LCZTBy9PGlsFHmhDj5cpIWlgdtDbPTZnh2nqH4SvZXQcaoZqG/exec" rel="noopener">פתיחת יומן השיבוץ ←</a>
+    </p>
+    <p class="hint">המעבר שומר על פרמטרים של כתובת (<code>?…</code>) ועל הסיומת (<code>#…</code>).</p>
+    <noscript><p class="hint">JavaScript כבוי: המעבר האוטומטי אינו שומר על פרמטרים — אפשר ללחוץ על הקישור.</p></noscript>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      // The one and only redirect target. Change it here and in tools/redirect-site/index.html
+      // (source of truth) if the Apps Script deployment URL ever changes.
+      var TARGET = 'https://script.google.com/macros/s/AKfycbwglb4tbo8NAzLM8h5LCZTBy9PGlsFHmhDj5cpIWlgdtDbPTZnh2nqH4SvZXQcaoZqG/exec';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      var destination = TARGET + search + hash;
+      var manual = document.getElementById('manual-link');
+      if (manual) manual.setAttribute('href', destination);
+      // Keep ?query and #hash in the URL handed to the Apps Script web app.
+      window.location.replace(destination);
+    })();
+  </script>
+</body>
+</html>
